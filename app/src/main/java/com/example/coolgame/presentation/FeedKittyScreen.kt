@@ -42,9 +42,13 @@ fun FeedKittyScreen(
     var isNameSection by remember { mutableStateOf(true) }
     val cucumberButton = ButtonUiState("Cucumber", false)
     val fishButton = ButtonUiState("Fish", true)
+    val aubergineButton = ButtonUiState("Aubergine", false)
+    val meatballsButton = ButtonUiState("Meatballs", true)
     val buttonsList: List<ButtonUiState> = listOf(
         cucumberButton,
-        fishButton
+        fishButton,
+        meatballsButton,
+        aubergineButton
     )
 
     var isPositive by remember { mutableStateOf(false) }
@@ -127,12 +131,30 @@ fun FeedKittyScreen(
 
                 Text("what would you feed your kitty with?")
 
-                Row(
+                Column (
                     modifier = Modifier
                         .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Button(
+                    buttonsList.forEach {
+                        Button(
+                            onClick = {
+                                onClickOne()
+                                hasBeenFed = true
+                                isPositive = it.isPositive
+                                resetJob?.cancel()
+                                resetJob = scope.launch {
+                                    delay(3000)
+                                    hasBeenFed = false
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(text = it.title)
+                        }
+                    }
+
+                    /*Button(
                         onClick = {
                             onClickOne()
                             hasBeenFed = true
@@ -146,9 +168,9 @@ fun FeedKittyScreen(
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(text = cucumberButton.title)
-                    }
+                    }*/
 
-                    Button(
+                    /*Button(
                         onClick = {
                             onClickTwo()
                             hasBeenFed = true
@@ -160,7 +182,7 @@ fun FeedKittyScreen(
                             }
                         },
                         modifier = Modifier.weight(1f)
-                    ) { Text(text = fishButton.title) }
+                    ) { Text(text = fishButton.title) }*/
                 }
             }
         }
