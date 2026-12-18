@@ -3,7 +3,6 @@ package com.example.coolgame.presentation
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -13,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -31,7 +31,6 @@ import kotlinx.coroutines.launch
 @Composable
 fun FeedKittyScreen(
     onClickOne: () -> Unit,
-    onClickTwo: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var hasBeenFed by remember { mutableStateOf(false) }
@@ -44,12 +43,18 @@ fun FeedKittyScreen(
     val fishButton = ButtonUiState("Fish", true)
     val aubergineButton = ButtonUiState("Aubergine", false)
     val meatballsButton = ButtonUiState("Meatballs", true)
-    val buttonsList: List<ButtonUiState> = listOf(
+    var index by remember { mutableIntStateOf(0) }
+    val buttonsListZero: List<ButtonUiState> = listOf(
+        cucumberButton,
+        fishButton,
+    )
+    val buttonsListOne: List<ButtonUiState> = listOf(
         cucumberButton,
         fishButton,
         meatballsButton,
         aubergineButton
     )
+    val listOfLists = listOf(buttonsListZero, buttonsListOne)
 
     var isPositive by remember { mutableStateOf(false) }
 
@@ -131,12 +136,18 @@ fun FeedKittyScreen(
 
                 Text("what would you feed your kitty with?")
 
+                //todo instead of a colum, create agrid for buttons 2 X 2 looking
+                //todo extract the button logic in a FoodButton composable
+                //todo define a background color for foodbuttons:
+                // at the beginning they will be green or red but later they will be grey
+                //todo
+
                 Column (
                     modifier = Modifier
                         .fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    buttonsList.forEach {
+                    listOfLists[index].forEach{
                         Button(
                             onClick = {
                                 onClickOne()
@@ -147,42 +158,13 @@ fun FeedKittyScreen(
                                     delay(3000)
                                     hasBeenFed = false
                                 }
+                                index++
                             },
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(text = it.title)
                         }
                     }
-
-                    /*Button(
-                        onClick = {
-                            onClickOne()
-                            hasBeenFed = true
-                            isPositive = cucumberButton.isPositive
-                            resetJob?.cancel()
-                            resetJob = scope.launch {
-                                delay(3000)
-                                hasBeenFed = false
-                            }
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(text = cucumberButton.title)
-                    }*/
-
-                    /*Button(
-                        onClick = {
-                            onClickTwo()
-                            hasBeenFed = true
-                            isPositive = fishButton.isPositive
-                            resetJob?.cancel()
-                            resetJob = scope.launch {
-                                delay(3000)
-                                hasBeenFed = false
-                            }
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) { Text(text = fishButton.title) }*/
                 }
             }
         }

@@ -20,7 +20,6 @@ class MainActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     FeedKittyScreen(
                         onClickOne = {},
-                        onClickTwo = {},
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
