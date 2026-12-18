@@ -40,8 +40,13 @@ fun FeedKittyScreen(
     val namesList = listOf("Fluffy", "Whiskers", "Mittens", "Shadow", "Admiral snuggle pants III")
     var kittyName by remember { mutableStateOf(namesList[0]) }
     var isNameSection by remember { mutableStateOf(true) }
-    val cucumberButton: ButtonUiState = ButtonUiState("Cucumber", false)
-    val fishButton: ButtonUiState = ButtonUiState("Fish", true)
+    val cucumberButton = ButtonUiState("Cucumber", false)
+    val fishButton = ButtonUiState("Fish", true)
+    val buttonsList: List<ButtonUiState> = listOf(
+        cucumberButton,
+        fishButton
+    )
+
     var isPositive by remember { mutableStateOf(false) }
 
     Text(
